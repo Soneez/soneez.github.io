@@ -1,10 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Nepal Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonij Shrestha | Personal Website</title>
+    <!-- Linking external CSS file -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Welcome to sonijshrestha.com.np!</h1>
-    <p>My GitHub site is working perfectly.</p>
+
+    <header>
+        <h2>My Space</h2>
+        <button class="theme-btn" id="themeToggle">Toggle Dark Mode</button>
+    </header>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <section class="profile-card">
+            <h1>Sonij Shrestha</h1>
+            <p>Welcome to my official website hosted at <strong>sonijshrestha.com.np</strong>.</p>
+        </section>
+
+        <!-- Interactive Projects Section -->
+        <h3 class="section-title">My Interests (Click them!)</h3>
+        <section class="grid">
+            <div class="card" onclick="alertUser('Web Development')">
+                <h4>💻 Tech & Coding</h4>
+                <p>Building clean layouts using custom CSS grid styles.</p>
+            </div>
+            <div class="card" onclick="alertUser('Open Source')">
+                <h4>🚀 GitHub Pages</h4>
+                <p>Deploying static websites for free globally.</p>
+            </div>
+            <div class="card" onclick="alertUser('Networking')">
+                <h4>🌐 Domain Management</h4>
+                <p>Configuring .np extensions with global DNS platforms.</p>
+            </div>
+        </section>
+
+        <!-- Simple Contact Form Layout -->
+        <h3 class="section-title">Get In Touch</h3>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message Here..." rows="4" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <!-- Linking external JavaScript file -->
+    <script src="script.js"></script>
 </body>
 </html>
