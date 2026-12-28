@@ -9,7 +9,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "contact-db",
+      "database_name": apple",
       "database_id": "45a17f02-5573-40fd-b626-dba43d5606e7"
     }
   ]
