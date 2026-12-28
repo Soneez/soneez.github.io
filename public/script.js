@@ -16,38 +16,31 @@ function alertUser(topic) {
     alert(`You clicked on the ${topic} section! You can edit this text inside your script.js file anytime.`);
 }
 
-// 3. Form Submission Event Prevention
-document.getElementById('contactForm').addEventListener('submit', (e) => {
+// 3. Form Submission to Cloudflare D1 Database
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    alert('Form submitted successfully! (This is a frontend test demonstration)');
-    document.getElementById('contactForm').reset();
-});
-
-  document.getElementById("contact-form").addEventListener("submit", async (e) => {
-    e.preventDefault(); // Stops the page from refreshing
 
     const payload = {
-      name: document.getElementById("name").value,
-      email: document.getElementById("email").value,
-      message: document.getElementById("message").value
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value
     };
 
     try {
-      const response = await fetch("/api/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+        const response = await fetch('/api/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
 
-      if (response.ok) {
-        alert("Message saved to database!");
-        e.target.reset(); // Clears the form fields
-      } else {
-        const err = await response.json();
-        alert("Error: " + (err.error || "Failed to send"));
-      }
+        if (response.ok) {
+            alert('Message saved to database!');
+            e.target.reset();
+        } else {
+            const err = await response.json();
+            alert('Error: ' + (err.error || 'Failed to send'));
+        }
     } catch (error) {
-      alert("Network error: " + error.message);
+        alert('Network error: ' + error.message);
     }
-  });
-
+});
